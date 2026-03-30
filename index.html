@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="shortcut icon"
+      href="./images/favicon.ico.jpeg"
+      type="image/x-icon"
+    />
+    <meta
+      name="description"
+      content="The fastest, most affordable food delivery app for BBUC students. Order from campus canteens & local eateries. Track your meal live. Download now for free delivery."
+    />
+    <title>UniEats | Student Food Delivery</title>
+    <link rel="stylesheet" href="UniEats.css" />
+  </head>
+  <body>
+    <!-- TOAST -->
+    <div id="toast-container"></div>
+
+    <!-- AUTHENTICATION SCREEN SECTION -->
+    <div id="auth-screen">
+      <div class="auth-box">
+        <div class="auth-logo">
+          <div class="brand">Uni<span>Eats</span></div>
+          <p>Student Food Delivery System · BBUC Campus</p>
+        </div>
+        <div class="auth-tabs">
+          <div class="auth-tab active" onclick="switchTab('login')">
+            Sign In
+          </div>
+          <div class="auth-tab" onclick="switchTab('register')">Register</div>
+        </div>
+
+        <!-- LOGIN SECTION -->
+        <div id="tab-login">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              id="login-email"
+              placeholder="Eg. kba1233@student.bbuc.ac.ug"
+            />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-pass" placeholder="••••••••" />
+          </div>
+          <button class="btn btn-primary" onclick="handleLogin()">
+            🔒 Sign In
+          </button>
+          <div class="auth-switch">
+            New student? <a onclick="switchTab('register')">Create account</a>
+          </div>
+        </div>
+
+        <!-- REGISTER SECTION -->
+        <div id="tab-register" style="display: none">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="reg-name" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              id="reg-email"
+              placeholder="Eg. kba1233@student.bbuc.ac.ug"
+            />
+          </div>
+          <div class="form-group">
+            <label>Student ID</label>
+            <input
+              type="text"
+              id="reg-sid"
+              placeholder="Eg. S24/BBUC/BSIT/001"
+            />
+          </div>
+          <div class="form-group">
+            <label>Hostel / Hall</label>
+            <select id="reg-hostel">
+              <option value="">Select hall</option>
+              <option>Top View Hall</option>
+              <option>Merabu Hall</option>
+              <option>White House</option>
+              <option>KK Hostel</option>
+              <option>Muyenga hostel</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="reg-pass"
+              placeholder="Min 6 characters"
+            />
+          </div>
+          <button class="btn btn-primary" onclick="handleRegister()">
+            ✅ Create Account
+          </button>
+          <div class="auth-switch">
+            Already registered? <a onclick="switchTab('login')">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APP SHELL SECTION -->
+    <div id="app">
+      <nav>
+        <div class="nav-brand" onclick="navigate('dashboard')">
+          <img
+            class="avatar"
+            src="./images/logo.jpg"
+            alt="logo"
+            style="object-fit: cover"
+          />
+          <h1>Uni<span>Eats</span></h1>
+        </div>
+        <div class="nav-links">
+          <div
+            class="nav-link active"
+            data-page="dashboard"
+            onclick="navigate('dashboard')"
+          >
+            🏠 Dashboard
+          </div>
+          <div
+            class="nav-link"
+            data-page="restaurants"
+            onclick="navigate('restaurants')"
+          >
+            🍽️ Restaurants
+          </div>
+          <div class="nav-link" data-page="menu" onclick="navigate('menu')">
+            🥗 Menu
+          </div>
+          <div class="nav-link" data-page="orders" onclick="navigate('orders')">
+            📦 My Orders
+          </div>
+          <div
+            class="nav-link"
+            data-page="profile"
+            onclick="navigate('profile')"
+          >
+            👤 Profile
+          </div>
+        </div>
+        <div class="nav-right">
+          <div class="avatar" id="nav-avatar" onclick="navigate('profile')">
+            U
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="handleLogout()">
+            Exit
+          </button>
+          <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- MOBILE MENU SECTION -->
+      <div class="mobile-menu" id="mobile-menu">
+        <div
+          class="mobile-nav-link active"
+          data-mob="dashboard"
+          onclick="
+            navigate('dashboard');
+            closeMenu();
+          "
+        >
+          🏠 Dashboard
+        </div>
+        <div
+          class="mobile-nav-link"
+          data-mob="restaurants"
+          onclick="
+            navigate('restaurants');
+            closeMenu();
+          "
+        >
+          🍽️ Restaurants
+        </div>
+        <div
+          class="mobile-nav-link"
+          data-mob="menu"
+          onclick="
+            navigate('menu');
+            closeMenu();
+          "
+        >
+          🥗 Menu
+        </div>
+        <div
+          class="mobile-nav-link"
+          data-mob="orders"
+          onclick="
+            navigate('orders');
+            closeMenu();
+          "
+        >
+          📦 My Orders
+        </div>
+        <div
+          class="mobile-nav-link"
+          data-mob="profile"
+          onclick="
+            navigate('profile');
+            closeMenu();
+          "
+        >
+          👤 Profile
+        </div>
+        <div class="mobile-divider"></div>
+        <div class="mobile-nav-link" onclick="handleLogout()">🚪 Sign Out</div>
+      </div>
+
+      <main>
+        <!-- DASHBOARD -->
+        <div class="page active" id="page-dashboard">
+          <div class="greeting">
+            <h1 id="greet-msg">Good morning 👋</h1>
+            <p id="greet-sub">What would you like to eat today?</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <img src="./images/orders.png" alt="total orders" />
+              </div>
+              <div class="stat-val" id="stat-orders">0</div>
+              <div class="stat-label">Total Orders</div>
+            </div>
+            <div class="stat-card yellow">
+              <div class="stat-icon">
+                <img src="./images/pending.png" alt="pending orders" />
+              </div>
+              <div class="stat-val" id="stat-pending">0</div>
+              <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card teal">
+              <div class="stat-icon">
+                <img src="./images/delivered.jpeg" alt="delivered orders" />
+              </div>
+              <div class="stat-val" id="stat-delivered">0</div>
+              <div class="stat-label">Delivered</div>
+            </div>
+            <div class="stat-card purple">
+              <div class="stat-icon">
+                <img src="./images/Money-Spending.jpg" alt="amount spent" />
+              </div>
+              <div class="stat-val" id="stat-spent">0</div>
+              <div class="stat-label">UGX Spent</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>🕒 Recent Orders</h3>
+              <div id="dash-recent-orders"></div>
+            </div>
+            <div class="card">
+              <h3>⚡ Quick Order</h3>
+              <p
+                style="
+                  color: var(--muted);
+                  font-size: 0.85rem;
+                  margin-bottom: 16px;
+                "
+              >
+                Top dishes for you today
+              </p>
+              <div id="dash-quick-picks"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESTAURANTS SECTION -->
+        <div class="page" id="page-restaurants">
+          <div class="section-header">
+            <h2 class="section-title">🍽️ Restaurants & Canteens</h2>
+            <button
+              class="btn btn-primary btn-sm"
+              onclick="openRestaurantModal()"
+            >
+              + Add Restaurant
+            </button>
+          </div>
+          <div class="toolbar">
+            <input
+              class="search-input"
+              type="text"
+              id="rest-search"
+              placeholder="🔍 Search restaurants…"
+              oninput="renderRestaurants()"
+            />
+          </div>
+          <div class="restaurant-grid" id="restaurant-grid"></div>
+        </div>
+
+        <!-- MENU -->
+        <div class="page" id="page-menu">
+          <div class="section-header">
+            <h2 class="section-title">🥗 Campus Menu</h2>
+            <button class="btn btn-primary btn-sm" onclick="openMealModal()">
+              + Add Meal
+            </button>
+          </div>
+          <div class="toolbar">
+            <input
+              class="search-input"
+              type="text"
+              id="meal-search"
+              placeholder="🔍 Search meals…"
+              oninput="renderMeals()"
+            />
+            <select
+              class="filter"
+              id="meal-cat-filter"
+              onchange="renderMeals()"
+            >
+              <option value="">All Categories</option>
+              <option>Main Dish</option>
+              <option>Snacks</option>
+              <option>Beverages</option>
+              <option>Breakfast</option>
+              <option>Specials</option>
+            </select>
+            <select
+              class="filter"
+              id="meal-rest-filter"
+              onchange="renderMeals()"
+            >
+              <option value="">All Restaurants</option>
+            </select>
+          </div>
+          <div class="meal-grid" id="meal-grid"></div>
+        </div>
+
+        <!-- ORDERS -->
+        <div class="page" id="page-orders">
+          <div class="section-header">
+            <h2 class="section-title">📦 My Orders</h2>
+            <button class="btn btn-primary btn-sm" onclick="openOrderModal()">
+              + Place Order
+            </button>
+          </div>
+          <div class="toolbar">
+            <input
+              class="search-input"
+              type="text"
+              id="order-search"
+              placeholder="🔍 Search orders…"
+              oninput="renderOrders()"
+            />
+            <select
+              class="filter"
+              id="order-status-filter"
+              onchange="renderOrders()"
+            >
+              <option value="">All Status</option>
+              <option>Pending</option>
+              <option>Preparing</option>
+              <option>Delivered</option>
+              <option>Cancelled</option>
+            </select>
+          </div>
+          <div class="pill-tabs">
+            <div class="pill active" onclick="setOrderTab('all', this)">
+              All
+            </div>
+            <div class="pill" onclick="setOrderTab('mine', this)">
+              Mine Only
+            </div>
+          </div>
+          <div class="order-list" id="order-list"></div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="page" id="page-profile">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profile-av">U</div>
+            <div>
+              <div class="profile-name" id="profile-name-display">—</div>
+              <div class="profile-email" id="profile-email-display">—</div>
+              <div style="margin-top: 6px">
+                <span class="status delivered" id="profile-sid-display">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>✏️ Edit Profile</h3>
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="edit-name" placeholder="Full name" />
+              </div>
+              <div class="form-group">
+                <label>Hostel / Hall</label>
+                <select id="edit-hostel">
+                  <option>Top View Hall</option>
+                  <option>Merabu Hall</option>
+                  <option>White House</option>
+                  <option>KK Hostel</option>
+                  <option>Muyenga Hostel</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Phone (Mobile Money)</label>
+                <input
+                  type="text"
+                  id="edit-phone"
+                  placeholder="+256 7__ ___ ___"
+                />
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="saveProfile()"
+                style="margin-top: 8px"
+              >
+                💾 Save Changes
+              </button>
+            </div>
+            <div class="card">
+              <h3>📊 My Stats</h3>
+              <div class="timeline" id="profile-stats"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Restaurant Modal -->
+    <div class="modal-overlay" id="modal-restaurant">
+      <div class="modal">
+        <h2 id="rest-modal-title">🍽️ Add Restaurant</h2>
+        <input type="hidden" id="rest-edit-id" />
+        <div class="form-group">
+          <label>Restaurant Name</label
+          ><input
+            type="text"
+            id="rest-name"
+            placeholder="e.g. MoonLight Canteen"
+          />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="rest-cat">
+            <option>MoonLight Canteen</option>
+            <option>Fast Food</option>
+            <option>Café</option>
+            <option>Grill</option>
+            <option>Juice Palace</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Location</label
+          ><input
+            type="text"
+            id="rest-loc"
+            placeholder="e.g. Merabu Hall, Appolo block etc."
+          />
+        </div>
+        <div class="form-group">
+          <label>Opening Hours</label
+          ><input type="text" id="rest-hours" placeholder="e.g. 7AM - 9PM" />
+        </div>
+        <div class="form-group">
+          <label>Delivery Fee (UGX)</label
+          ><input type="number" id="rest-fee" placeholder="1000" value="1000" />
+        </div>
+        <div class="form-group">
+          <label>Emoji / Icon</label>
+          <select id="rest-emoji">
+            <option value="🍽️">🍽️ Canteen</option>
+            <option value="🍔">🍔 Burger</option>
+            <option value="🍕">🍕 Pizza</option>
+            <option value="☕">☕ Café</option>
+            <option value="🥩">🥩 Grill</option>
+            <option value="🥗">🥗 Salad</option>
+            <option value="🌽">🌽 Local</option>
+            <option value="🍜">🍜 Noodles</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn btn-secondary"
+            onclick="closeModal('modal-restaurant')"
+          >
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="saveRestaurant()">
+            Save Restaurant
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Meal Modal -->
+    <div class="modal-overlay" id="modal-meal">
+      <div class="modal">
+        <h2 id="meal-modal-title">🥗 Add Meal</h2>
+        <input type="hidden" id="meal-edit-id" />
+        <div class="form-group">
+          <label>Meal Name</label
+          ><input
+            type="text"
+            id="meal-name"
+            placeholder="e.g. Chicken Rice Plate"
+          />
+        </div>
+        <div class="form-group">
+          <label>Restaurant</label
+          ><select id="meal-rest-select"></select>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="meal-category">
+            <option>Main Dish</option>
+            <option>Snacks</option>
+            <option>Beverages</option>
+            <option>Breakfast</option>
+            <option>Specials</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Price (UGX)</label
+          ><input type="number" id="meal-price" placeholder="5000" />
+        </div>
+        <div class="form-group">
+          <label>Description</label
+          ><input type="text" id="meal-desc" placeholder="Short description" />
+        </div>
+        <div class="form-group">
+          <label>Emoji</label>
+          <select id="meal-emoji">
+            <option value="🍱">🍱 Meal Box</option>
+            <option value="🍛">🍛 Rice & Stew</option>
+            <option value="🍗">🍗 Chicken</option>
+            <option value="🍔">🍔 Burger</option>
+            <option value="🥗">🥗 Salad</option>
+            <option value="☕">☕ Coffee</option>
+            <option value="🧃">🧃 Juice</option>
+            <option value="🍳">🍳 Eggs</option>
+            <option value="🫘">🫘 Beans</option>
+            <option value="🥪">🥪 Sandwich</option>
+            <option value="🍩">🍩 Pastry</option>
+            <option value="🌽">🌽 Maize</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Available</label>
+          <select id="meal-available">
+            <option value="yes">✅ Yes</option>
+            <option value="no">❌ No</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('modal-meal')">
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="saveMeal()">
+            Save Meal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="modal-overlay" id="modal-order">
+      <div class="modal">
+        <h2 id="order-modal-title">🛒 Place New Order</h2>
+        <input type="hidden" id="order-edit-id" />
+        <div class="form-group">
+          <label>Select Meal</label
+          ><select
+            id="order-meal-select"
+            onchange="updateOrderPrice()"
+          ></select>
+        </div>
+        <div class="form-group">
+          <label>Delivery Location</label>
+          <select id="order-location">
+            <option>Freedom Hall</option>
+            <option>Grace Hostel</option>
+            <option>New Wing</option>
+            <option>Library</option>
+            <option>Admin Block</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantity</label
+          ><input
+            type="number"
+            id="order-qty"
+            value="1"
+            min="1"
+            max="10"
+            oninput="updateOrderPrice()"
+          />
+        </div>
+        <div class="form-group">
+          <label>Special Instructions</label
+          ><input
+            type="text"
+            id="order-notes"
+            placeholder="e.g. No onions, extra sauce"
+          />
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="order-payment">
+            <option>MTN MoMo</option>
+            <option>Airtel Money</option>
+            <option>Cash on Delivery</option>
+            <option>Visa Card</option>
+          </select>
+        </div>
+        <div
+          id="order-price-preview"
+          style="
+            background: var(--card2);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+          "
+        ></div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('modal-order')">
+            Cancel
+          </button>
+          <button class="btn btn-yellow" onclick="saveOrder()">
+            🛒 Confirm Order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="modal-overlay" id="modal-order-detail">
+      <div class="modal">
+        <h2>📦 Order Details</h2>
+        <div id="order-detail-content"></div>
+        <div class="modal-footer">
+          <button
+            class="btn btn-secondary"
+            onclick="closeModal('modal-order-detail')"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div class="modal-overlay" id="modal-confirm">
+      <div class="modal" style="max-width: 360px; text-align: center">
+        <div style="font-size: 2.5rem; margin-bottom: 12px">⚠️</div>
+        <h2 style="font-size: 1.1rem" id="confirm-title">Delete this item?</h2>
+        <p
+          style="color: var(--muted); font-size: 0.85rem; margin-top: 8px"
+          id="confirm-msg"
+        >
+          This action cannot be undone.
+        </p>
+        <div class="modal-footer" style="justify-content: center">
+          <button
+            class="btn btn-secondary"
+            onclick="closeModal('modal-confirm')"
+          >
+            Cancel
+          </button>
+          <button class="btn btn-danger" id="confirm-ok-btn">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="UniEats.js"></script>
+  </body>
+</html>
